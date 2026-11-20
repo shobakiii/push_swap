@@ -1,0 +1,41 @@
+#include "push_swap.h"
+
+static void	rrot_stack(t_stack *s)
+{
+	t_node	*last;
+
+	if (!s || s->size < 2)
+		return ;
+	last = s->bottom;
+	s->bottom = last->prev;
+	s->bottom->next = NULL;
+	last->prev = NULL;
+	last->next = s->top;
+	s->top->prev = last;
+	s->top = last;
+}
+
+void	rra(t_stack *a, t_bench *bench)
+{
+	rrot_stack(a);
+	write(1, "rra\n", 4);
+	bench->rra++;
+	bench->total_ops++;
+}
+
+void	rrb(t_stack *b, t_bench *bench)
+{
+	rrot_stack(b);
+	write(1, "rrb\n", 4);
+	bench->rrb++;
+	bench->total_ops++;
+}
+
+void	rrr(t_stack *a, t_stack *b, t_bench *bench)
+{
+	rrot_stack(a);
+	rrot_stack(b);
+	write(1, "rrr\n", 4);
+	bench->rrr++;
+	bench->total_ops++;
+}
