@@ -6,7 +6,7 @@
 /*   By: oalqawas <oalqawas@student.42amman.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 23:57:12 by oalqawas          #+#    #+#             */
-/*   Updated: 2026/12/05 00:00:50 by oalqawas         ###   ########.fr       */
+/*   Updated: 2026/12/05 00:41:58 by oalqawas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,14 +48,11 @@ static int	find_max_pos(t_stack *b)
 	return (max_pos);
 }
 
-void	sort_medium(t_stack *a, t_stack *b, t_bench *bench)
+static void	push_to_b(t_stack *a, t_stack *b, t_bench *bench, int chunk)
 {
 	int	i;
-	int	chunk;
-	int	max_pos;
 
 	i = 0;
-	chunk = ft_sqrt(a->size) + (a->size / 100) * 7;
 	while (a->size > 0)
 	{
 		if (a->top->index <= i)
@@ -72,6 +69,12 @@ void	sort_medium(t_stack *a, t_stack *b, t_bench *bench)
 		else
 			ra(a, bench);
 	}
+}
+
+static void	pull_to_a(t_stack *a, t_stack *b, t_bench *bench)
+{
+	int	max_pos;
+
 	while (b->size > 0)
 	{
 		max_pos = find_max_pos(b);
@@ -87,4 +90,13 @@ void	sort_medium(t_stack *a, t_stack *b, t_bench *bench)
 		}
 		pa(a, b, bench);
 	}
+}
+
+void	sort_medium(t_stack *a, t_stack *b, t_bench *bench)
+{
+	int	chunk;
+
+	chunk = ft_sqrt(a->size) + (a->size / 100) * 7;
+	push_to_b(a, b, bench, chunk);
+	pull_to_a(a, b, bench);
 }

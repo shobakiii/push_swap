@@ -6,7 +6,7 @@
 /*   By: oalqawas <oalqawas@student.42amman.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 23:57:14 by oalqawas          #+#    #+#             */
-/*   Updated: 2026/12/04 23:57:14 by oalqawas         ###   ########.fr       */
+/*   Updated: 2026/12/05 00:42:23 by oalqawas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,22 @@ static void	execute_sort(t_stack *a, t_stack *b, t_bench *bench, double dis)
 		run_adaptive(a, b, bench, dis);
 }
 
+static void	init_stacks_bench(t_stack *a, t_stack *b, t_bench *bench)
+{
+	*a = (t_stack)
+	{
+		NULL, NULL, 0
+	};
+	*b = (t_stack)
+	{
+		NULL, NULL, 0
+	};
+	*bench = (t_bench)
+	{
+		0
+	};
+}
+
 int	main(int argc, char **argv)
 {
 	t_stack	a;
@@ -32,20 +48,9 @@ int	main(int argc, char **argv)
 	t_bench	bench;
 	double	disorder;
 
-	a = (t_stack)
-	{
-		NULL, NULL, 0
-	};
-	b = (t_stack)
-	{
-		NULL, NULL, 0
-	};
-	bench = (t_bench)
-	{
-		0
-	};
 	if (argc < 2)
 		return (0);
+	init_stacks_bench(&a, &b, &bench);
 	if (!parse_args(argc, argv, &a, &bench))
 		return (write(2, "Error\n", 6), free_stack(&a), 1);
 	if (a.size == 0 || is_sorted(&a))
