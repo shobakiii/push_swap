@@ -29,6 +29,8 @@ static void	rot_stack(t_stack *s)
 
 void	ra(t_stack *a, t_bench *bench)
 {
+	if (!a || a->size < 2)
+		return ;
 	rot_stack(a);
 	write(1, "ra\n", 3);
 	bench->ra++;
@@ -37,6 +39,8 @@ void	ra(t_stack *a, t_bench *bench)
 
 void	rb(t_stack *b, t_bench *bench)
 {
+	if (!b || b->size < 2)
+		return ;
 	rot_stack(b);
 	write(1, "rb\n", 3);
 	bench->rb++;

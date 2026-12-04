@@ -12,7 +12,7 @@
 
 #include "push_swap.h"
 
-static int	find_min_pos(t_stack *a)
+int	find_min_pos(t_stack *a)
 {
 	t_node	*curr;
 	int		min_val;
@@ -40,7 +40,7 @@ void	sort_simple(t_stack *a, t_stack *b, t_bench *bench)
 {
 	int	min_pos;
 
-	while (a->size > 0)
+	while (a->size > 0 && !is_sorted(a))
 	{
 		min_pos = find_min_pos(a);
 		if (min_pos <= a->size / 2)

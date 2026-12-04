@@ -57,7 +57,7 @@ int	ft_atol_check(const char *str, int *i, int *err)
 	while (str[*i] >= '0' && str[*i] <= '9')
 	{
 		res = res * 10 + (str[*i] - '0');
-		if ((sign == 1 && res > INT_MAX) || (sign == -1 && res < INT_MIN))
+		if ((res * sign) > INT_MAX || (res * sign) < INT_MIN)
 			return (*err = 1, 0);
 		(*i)++;
 	}

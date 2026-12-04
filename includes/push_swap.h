@@ -86,5 +86,5 @@ void	sort_simple(t_stack *a, t_stack *b, t_bench *bench);
 void	sort_medium(t_stack *a, t_stack *b, t_bench *bench);
 void	sort_complex(t_stack *a, t_stack *b, t_bench *bench);
 void	run_adaptive(t_stack *a, t_stack *b, t_bench *bench, double disorder);
-
+int		find_min_pos(t_stack *a);
 #endif
