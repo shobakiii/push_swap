@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   main.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: oalqawas <oalqawas@student.42amman.com>    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/04 23:57:14 by oalqawas          #+#    #+#             */
+/*   Updated: 2026/12/04 23:57:14 by oalqawas         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 static void	execute_sort(t_stack *a, t_stack *b, t_bench *bench, double dis)
@@ -20,9 +32,18 @@ int	main(int argc, char **argv)
 	t_bench	bench;
 	double	disorder;
 
-	a = (t_stack){NULL, NULL, 0};
-	b = (t_stack){NULL, NULL, 0};
-	bench = (t_bench){0};
+	a = (t_stack)
+	{
+		NULL, NULL, 0
+	};
+	b = (t_stack)
+	{
+		NULL, NULL, 0
+	};
+	bench = (t_bench)
+	{
+		0
+	};
 	if (argc < 2)
 		return (0);
 	if (!parse_args(argc, argv, &a, &bench))

@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   strat_adaptive.c                                   :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: oalqawas <oalqawas@student.42amman.com>    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/04 23:57:11 by oalqawas          #+#    #+#             */
+/*   Updated: 2026/12/04 23:57:11 by oalqawas         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 void	run_adaptive(t_stack *a, t_stack *b, t_bench *bench, double disorder)

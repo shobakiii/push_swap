@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   strat_medium.c                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: oalqawas <oalqawas@student.42amman.com>    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/04 23:57:12 by oalqawas          #+#    #+#             */
+/*   Updated: 2026/12/05 00:00:50 by oalqawas         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 static int	ft_sqrt(int n)
@@ -40,6 +52,7 @@ void	sort_medium(t_stack *a, t_stack *b, t_bench *bench)
 {
 	int	i;
 	int	chunk;
+	int	max_pos;
 
 	i = 0;
 	chunk = ft_sqrt(a->size) + (a->size / 100) * 7;
@@ -61,7 +74,7 @@ void	sort_medium(t_stack *a, t_stack *b, t_bench *bench)
 	}
 	while (b->size > 0)
 	{
-		int max_pos = find_max_pos(b);
+		max_pos = find_max_pos(b);
 		if (max_pos <= b->size / 2)
 		{
 			while (max_pos-- > 0)
