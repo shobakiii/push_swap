@@ -49,6 +49,8 @@ void	rb(t_stack *b, t_bench *bench)
 
 void	rr(t_stack *a, t_stack *b, t_bench *bench)
 {
+	if ((!a || a->size < 2) && (!b || b->size < 2))
+		return ;
 	rot_stack(a);
 	rot_stack(b);
 	write(1, "rr\n", 3);
